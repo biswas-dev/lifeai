@@ -26,9 +26,9 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build \
       -o /out/lifeai ./cmd/api
 RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -ldflags="-s -w" -o /out/admin ./cmd/admin
 
-FROM alpine:3.20
+FROM alpine:3.25
 # poppler-utils supplies pdftotext, which reads the text out of a lab report.
-RUN apk add --no-cache ca-certificates tzdata wget poppler-utils && \
+RUN apk --no-cache upgrade && apk add --no-cache ca-certificates tzdata wget poppler-utils && \
     addgroup -g 1001 app && adduser -D -u 1001 -G app app
 WORKDIR /app
 COPY --from=api /out/lifeai /app/lifeai
