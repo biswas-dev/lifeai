@@ -1,7 +1,7 @@
 # Two-stage: build the SPA with node, the API with Go, then ship one small
 # image with the SPA baked in and served by the Go binary.
 
-FROM node:24-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json* ./
 RUN npm ci --no-audit --no-fund
